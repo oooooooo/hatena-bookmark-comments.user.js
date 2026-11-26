@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         はてなブックマークのコメントを表示
 // @namespace    https://github.com/oooooooo/hatena-bookmark-comments.user.js
-// @version      1.2.3
+// @version      1.2.4
 // @description  Show styled Hatena comments on Ctrl+Q
 // @match        *://*/*
 // @grant        GM_xmlhttpRequest
@@ -12,6 +12,7 @@
 // ==/UserScript==
 
 (() => {
+	const HATENA_BOOKMARK = "https://b.hatena.ne.jp/";
 
 	document.addEventListener("keydown", (e) => {
 		if (e.ctrlKey && e.key.toLowerCase() === "q") {
@@ -35,6 +36,16 @@
 						return;
 					}
 
+					// Shadow DOM ignores <base>, so the links are resolved here.
+					for (const el of comments.querySelectorAll("[href], [src]")) {
+						for (const attr of ["href", "src"]) {
+							const value = el.getAttribute(attr);
+							if (value !== null && URL.canParse(value, HATENA_BOOKMARK)) {
+								el.setAttribute(attr, new URL(value, HATENA_BOOKMARK).href);
+							}
+						}
+					}
+
 					const styles = [...doc.querySelectorAll('link[rel="stylesheet"]')];
 					const styleLinks = styles.map((link) => link.outerHTML).join("\n");
 
@@ -56,19 +67,31 @@
 					popover.style.zIndex = 9999;
 					popover.style.borderRadius = "8px";
 
-					popover.innerHTML = `
+					// Hatena Bookmark's stylesheet has global rules for body and
+					// #container, which Hatena Blog also uses; outside a shadow root
+					// they move the article.
+					const root = popover.attachShadow({ mode: "open" });
+					root.innerHTML = `
             ${styleLinks}
-						<base href="https://b.hatena.ne.jp/">
             <style>
-              body { font-family: sans-serif; }
-              /* Hatena's stylesheets follow prefers-color-scheme, so the popover
-                 must match it too or the comment text ends up white on white. */
-              #hatena-comments-popover {
-                background: #fff;
-                color: #333;
+              :host {
+                padding: 0;
                 border: 1px solid #ccc;
               }
-              #hatena-comments-popover form {
+              /* Page CSS such as div { color: ... } beats :host, but cannot
+                 reach this wrapper. Hatena's body rules cannot reach inside
+                 the shadow root, so they are repeated here. */
+              .hatena-comments {
+                font-family: Helvetica, Arial, Roboto, "Hiragino Fixed",
+                  "Hiragino Sans", sans-serif;
+                font-size: 16px;
+                line-height: 1.5;
+                text-align: left;
+                word-wrap: break-word;
+                background: #fff;
+                color: #333;
+              }
+              form {
                 position: sticky;
                 top: 0;
                 background: inherit;
@@ -77,10 +100,12 @@
                 z-index: 10;
               }
               @media (prefers-color-scheme: dark) {
-                #hatena-comments-popover {
+                :host {
+                  border-color: #444;
+                }
+                .hatena-comments {
                   background: #1c1c1c;
                   color: #e8e8e8;
-                  border-color: #444;
                 }
               }
               .entry-comments {
@@ -89,17 +114,19 @@
                 margin-right: auto !important;
               }
             </style>
-            <form method="dialog">
-              <button type="button" id="close-hatena-popover">×</button>
-            </form>
-            ${comments.outerHTML}
+            <div class="hatena-comments">
+              <form method="dialog">
+                <button type="button" id="close-hatena-popover">×</button>
+              </form>
+              ${comments.outerHTML}
+            </div>
           `;
 
 					document.body.appendChild(popover);
 					popover.showPopover();
 
 					// 閉じる処理
-					popover
+					root
 						.querySelector("#close-hatena-popover")
 						.addEventListener("click", () => {
 							popover.hidePopover();

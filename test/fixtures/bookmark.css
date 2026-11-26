@@ -1,0 +1,55 @@
+/* Rules excerpted from Hatena Bookmark's css/v4/bookmark.css. */
+html {
+	-webkit-text-size-adjust: none;
+	text-size-adjust: none;
+	font-family: sans-serif;
+}
+body {
+	margin: 0;
+}
+body {
+	min-width: 960px;
+}
+li,
+ul {
+	list-style: none;
+}
+body {
+	word-wrap: break-word;
+	color: #25282b;
+	display: flex;
+	flex-direction: column;
+	font-family:
+		Helvetica,
+		Arial,
+		Roboto,
+		Hiragino Fixed,
+		Hiragino Sans,
+		sans-serif;
+	font-size: 16px;
+	line-height: 1.5;
+	min-height: 100vh;
+}
+#container {
+	margin: 34px 0 0;
+}
+.is-hidden {
+	display: none;
+}
+.entry-comment-text a {
+	color: #55606a;
+	margin: 0 1px;
+	text-decoration: underline;
+}
+.entry-comment-contents .entry-comment-username a {
+	color: #009ad0;
+	text-decoration: none;
+}
+.entry-comment-menu-more .ui-contextMenu-list {
+	opacity: 0;
+	visibility: hidden;
+}
+.entry-comment-menu-more:focus-within .ui-contextMenu-list {
+	opacity: 1;
+	visibility: visible;
+}

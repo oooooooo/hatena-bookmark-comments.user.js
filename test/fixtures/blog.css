@@ -1,0 +1,12 @@
+/* Hatena Blog centers the article with the same #container id that
+   Hatena Bookmark's stylesheet targets. */
+body {
+	margin: 8px;
+	font-size: 10px;
+	line-height: 3;
+	text-align: center;
+}
+#container {
+	width: 600px;
+	margin: 0 auto;
+}
