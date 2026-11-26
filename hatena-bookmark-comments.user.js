@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         はてなブックマークのコメントを表示
 // @namespace    https://github.com/oooooooo/hatena-bookmark-comments.user.js
-// @version      1.2.4
+// @version      1.2.5
 // @description  Show styled Hatena comments on Ctrl+Q
 // @match        *://*/*
 // @grant        GM_xmlhttpRequest
@@ -56,12 +56,24 @@
 					const popover = document.createElement("div");
 					popover.id = "hatena-comments-popover";
 					popover.setAttribute("popover", "manual");
-					popover.style.position = "fixed";
-					popover.style.top = "10%";
-					popover.style.left = "50%";
-					popover.style.transform = "translateX(-50%)";
-					popover.style.width = "800px";
-					popover.style.maxHeight = "80vh";
+					// Inline styles beat both the UA's [popover] { inset: 0; margin: auto },
+					// which centers the box vertically so it moves with the number of
+					// comments, and page CSS such as div { margin: ... }.
+					Object.assign(popover.style, {
+						position: "fixed",
+						inset: "10% 0 auto",
+						margin: "0 auto",
+						transform: "none",
+						translate: "none",
+						scale: "none",
+						rotate: "none",
+						boxSizing: "border-box",
+						width: "800px",
+						maxWidth: "calc(100vw - 32px)",
+						height: "fit-content",
+						maxHeight: "80vh",
+						padding: "0",
+					});
 					popover.style.overflow = "auto";
 					popover.style.boxShadow = "0 4px 8px rgba(0,0,0,0.2)";
 					popover.style.zIndex = 9999;
@@ -75,13 +87,15 @@
             ${styleLinks}
             <style>
               :host {
-                padding: 0;
                 border: 1px solid #ccc;
               }
               /* Page CSS such as div { color: ... } beats :host, but cannot
                  reach this wrapper. Hatena's body rules cannot reach inside
                  the shadow root, so they are repeated here. */
               .hatena-comments {
+                /* Keeps the last comment's margin inside the wrapper's
+                   background. */
+                display: flow-root;
                 font-family: Helvetica, Arial, Roboto, "Hiragino Fixed",
                   "Hiragino Sans", sans-serif;
                 font-size: 16px;
