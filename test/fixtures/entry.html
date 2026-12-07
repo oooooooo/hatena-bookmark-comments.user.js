@@ -9,7 +9,17 @@
     <div id="container">
       <div class="entry-comments">
         <h3 class="entry-comment-title">記事へのコメント<span>1</span>件</h3>
-        <div class="js-bookmarks js-bookmarks-recent">
+        <div class="js-bookmarks-sort-tabs-group entry-comment">
+          <div class="entry-comment-tabs js-bookmarks-sort-tabs">
+            <ul class="entry-comment-tab">
+              <li class="js-bookmarks-sort-tab is-active" data-sort="popular">注目コメント</li>
+              <li class="js-bookmarks-sort-tab" data-sort="recent">新着コメント</li>
+            </ul>
+          </div>
+          <div class="bookmarks-sort-panels js-bookmarks-sort-panels">
+            <div class="is-active bookmarks-sort-panel js-bookmarks-sort-panel" data-sort="popular">
+              <div class="js-bookmarks js-bookmarks-popular">
+<!-- popular:start -->
 <div class="entry-comment-contents js-bookmark-item" data-user-name="someuser">
   <div class="entry-comment-contents-main">
     <a href="/someuser/" class="entry-user-icon"><img src="https://cdn.profile-image.st-hatena.com/users/someuser/profile.png" alt="someuser"></a>
@@ -23,6 +33,7 @@
       <div class="entry-comment-contents-foot">
         <p class="entry-comment-meta">
           <span class="entry-comment-timestamp"><a href="https://b.hatena.ne.jp/someuser/20261126#bookmark-1">2026/11/26</a></span>
+          <span class="list-star-container"></span>
           <span class="entry-comment-permalink"><a href="/entry/1/comment/someuser">リンク</a></span>
           <a class="entry-comment-anchor" href="#bookmark-1">#</a>
         </p>
@@ -39,6 +50,55 @@
     </div>
   </div>
 </div>
+<!-- popular:end -->
+              </div>
+            </div>
+            <script type="text/x-template" id="autoloader-bookmark-item">
+<div class="entry-comment-contents" data-user-name="{{user_name}}"><a href="{{user_page_path}}">{{user_name}}</a></div>
+            </script>
+            <div class=" bookmarks-sort-panel js-bookmarks-sort-panel js-bookmark-autoloader-recent" data-sort="recent" data-autoload-url="https://blog.example.test/entry/2026/11/25/120114" data-next-cursor="MTQw">
+              <div class="js-bookmarks js-bookmarks-recent">
+<!-- recent:start -->
+<div class="entry-comment-contents js-bookmark-item" data-user-name="recentuser">
+  <div class="entry-comment-contents-main">
+    <a href="/recentuser/" class="entry-user-icon"><img src="https://cdn.profile-image.st-hatena.com/users/recentuser/profile.png" alt="recentuser"></a>
+    <div class="entry-comments-contents-body">
+      <span class="entry-comment-username"><a href="/recentuser/"><span>recentuser</span></a></span>
+      <span class="status is-hidden"><img src="/images/icon-private.svg" alt="非公開"></span>
+      <span class="entry-comment-text js-bookmark-comment">This is a recent comment https://example.com/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa <a href="/search?q=a&amp;b=1">search</a></span>
+      <ul class="entry-comment-tags">
+        <li><a href="/recentuser/%E8%BB%A2%E5%A3%B2/">転売</a></li>
+      </ul>
+      <div class="entry-comment-contents-foot">
+        <p class="entry-comment-meta">
+          <span class="entry-comment-timestamp"><a href="https://b.hatena.ne.jp/recentuser/20261126#bookmark-1">2026/11/26</a></span>
+          <span class="list-star-container"></span>
+          <span class="entry-comment-permalink"><a href="/entry/1/comment/recentuser">リンク</a></span>
+          <a class="entry-comment-anchor" href="#bookmark-1">#</a>
+        </p>
+        <div class="ui-contextMenu entry-comment-menu-more">
+          <button type="button" class="ui-contextMenu-btn"><span>その他</span></button>
+          <div class="ui-contextMenu-list">
+            <ul tabindex="-1">
+              <li><button type="button" class="ui-contextMenu-listItem">お気に入りに追加</button></li>
+              <li><button type="button" class="ui-contextMenu-listItem">通報する</button></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+<!-- recent:end -->
+              </div>
+              <div class="entry-comment-readmore js-read-more">
+                <button type="button" id="new-bookmarks-readmore" class="js-read-more-button entry-comment-readmore-btn">
+                  <span class="js-read-more-label js-read-more-ready">Readmore</span>
+                  <span class="js-read-more-label js-read-more-waiting is-hidden">残りのブックマークを読み込んでいます..</span>
+                </button>
+              </div>
+            </div>
+          </div>
         </div>
       </div>
     </div>

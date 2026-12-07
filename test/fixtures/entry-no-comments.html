@@ -9,8 +9,23 @@
     <div id="container">
       <div class="entry-comments">
         <h3 class="entry-comment-title">記事へのコメント<span>0</span>件</h3>
-        <div class="js-bookmarks js-bookmarks-recent">
-          <div class="entry-comment-unavailable">コメントはまだありません</div>
+        <div class="js-bookmarks-sort-tabs-group entry-comment">
+          <div class="entry-comment-tabs js-bookmarks-sort-tabs">
+            <ul class="entry-comment-tab">
+              <li class="js-bookmarks-sort-tab is-disabled" data-sort="popular">注目コメント</li>
+              <li class="js-bookmarks-sort-tab is-active" data-sort="recent">新着コメント</li>
+            </ul>
+          </div>
+          <div class="bookmarks-sort-panels js-bookmarks-sort-panels">
+            <div class="bookmarks-sort-panel js-bookmarks-sort-panel" data-sort="popular">
+              <div class="js-bookmarks js-bookmarks-popular"></div>
+            </div>
+            <div class="is-active bookmarks-sort-panel js-bookmarks-sort-panel" data-sort="recent">
+              <div class="js-bookmarks js-bookmarks-recent">
+                <div class="entry-comment-unavailable">コメントはまだありません</div>
+              </div>
+            </div>
+          </div>
         </div>
       </div>
     </div>

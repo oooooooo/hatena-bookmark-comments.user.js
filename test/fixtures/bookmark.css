@@ -53,3 +53,22 @@ body {
 	opacity: 1;
 	visibility: visible;
 }
+.entry-comment-title {
+	background-image: url(/test/images/comment.svg);
+}
+.entry-comments h3 span {
+	background-image: url(../images/count.svg);
+}
+.entry-comments {
+	margin-left: auto;
+	text-align: center;
+}
+.bookmarks-sort-panel {
+	display: none;
+}
+.bookmarks-sort-panel.is-active {
+	display: block;
+}
+.entry-comment-tab li.is-active {
+	color: #009ad0;
+}

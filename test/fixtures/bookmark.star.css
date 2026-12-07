@@ -2,3 +2,7 @@
 .list-star-container {
 	display: inline-block;
 }
+/* The same image as bookmark.css, to share one fetch. */
+.list-star-container {
+	background-image: url(/test/images/comment.svg);
+}
